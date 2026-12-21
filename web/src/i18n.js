@@ -1,7 +1,7 @@
 // Every word on screen, in English and Urdu. One language is shown at a time.
 import { createContext, useContext } from "react";
 import { PAGES } from "./words_pages.js";
-import { MORE } from "./words_more.js";
+import { MORE, SHOWCASE } from "./words_more.js";
 
 export const T = {
   en: {
@@ -231,8 +231,8 @@ export const T = {
   },
 };
 
-Object.assign(T.en, PAGES.en);
-Object.assign(T.ur, PAGES.ur);
+Object.assign(T.en, PAGES.en, SHOWCASE.en);
+Object.assign(T.ur, PAGES.ur, SHOWCASE.ur);
 for (const l of ["en", "ur"]) {
   const { nav, problemMore, ...rest } = MORE[l];
   for (const k of Object.keys(rest)) if (k in T[l]) console.warn(`words_more.js overrides "${k}"`);   // keep keys unique
@@ -240,6 +240,10 @@ for (const l of ["en", "ur"]) {
   Object.assign(T[l].nav, nav);
   Object.assign(T[l].problem, problemMore);
 }
+
+// The online page (Vercel) is a showcase: landing page and demo video only, no AI server behind it.
+export const SHOWCASE_MODE = import.meta.env.VITE_SHOWCASE === "1";
+export const GITHUB = "https://github.com/last-penguin/machine-ki-awaaz";
 
 export const LangContext = createContext({ lang: "en", t: T.en, setLang: () => {} });
 export const useT = () => useContext(LangContext);

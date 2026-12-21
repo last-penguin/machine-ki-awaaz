@@ -4,6 +4,8 @@
 
 Hold a phone or a cheap mic near a factory machine for 10 seconds. The app says **Healthy**, **Warning** or **Fault**, gives a likely cause, guides the repair in Urdu, and then checks by sound whether the repair worked. It runs on a normal laptop, without the internet. Every page can be switched between **English and Urdu** with the button at the top right.
 
+**Online:** [machine-ki-awaaz.vercel.app](https://machine-ki-awaaz.vercel.app) shows the landing page and a 4-minute demo video. It is a showcase only: the working AI runs on your laptop (see Setup). To update it after a change, run `tools/build_showcase.sh deploy` (needs `vercel login` once).
+
 Contents: [1 Setup](#1-setup) · [2 Before you present](#2-before-you-present) · [3 Demo script](#3-demo-script-6-minutes) · [4 How it works](#4-how-it-works) · [5 Results](#5-results) · [6 Examiner questions](#6-likely-examiner-questions) · [7 Competitors](#7-competitors-both-sides)
 
 ---

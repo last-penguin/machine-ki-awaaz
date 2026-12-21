@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { LangContext, T, useT } from "./i18n.js";
+import { GITHUB, LangContext, SHOWCASE_MODE, T, useT } from "./i18n.js";
 import Landing from "./Landing.jsx";
 import Floor from "./Floor.jsx";
 import Check from "./Check.jsx";
@@ -58,11 +58,16 @@ function Header({ page }) {
         <Logo />
         <nav className={open ? "nav open" : "nav"}>
           <a href="#/" className={page === "home" ? "active" : ""}>{t.nav.home}</a>
-          {MAIN.map(link)}
+          {SHOWCASE_MODE ? (
+            <>
+              <a href="#demo" onClick={(e) => { e.preventDefault(); document.getElementById("demo")?.scrollIntoView(); }}>{t.scDemo}</a>
+              <a href={GITHUB} target="_blank" rel="noreferrer">{t.scGit} ↗</a>
+            </>
+          ) : <>{MAIN.map(link)}
           <div className={"more" + (more ? " open" : "") + (MORE_PAGES.includes(page) ? " has-active" : "")}>
             <button className="more-btn" aria-expanded={more} onClick={() => setMore(!more)}>{t.nav.more} ▾</button>
             <div className="more-menu">{MORE_PAGES.map(link)}</div>
-          </div>
+          </div></>}
         </nav>
         <button className="lang" onClick={() => setLang(lang === "en" ? "ur" : "en")} aria-label="Switch language">
           <span className={lang === "ur" ? "en-font" : "ur-font"}>{t.lang}</span>
@@ -89,7 +94,7 @@ export default function App() {
     <LangContext.Provider value={value}>
       <Header page={page} />
       <main className={lang === "ur" ? "ur" : ""}>
-        {(() => { const P = PAGES[page] || Landing; return <P key={page} routeCode={arg} />; })()}
+        {(() => { const P = (!SHOWCASE_MODE && PAGES[page]) || Landing; return <P key={page} routeCode={arg} />; })()}
       </main>
     </LangContext.Provider>
   );

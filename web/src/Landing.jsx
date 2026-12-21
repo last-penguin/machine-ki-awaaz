@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { GITHUB, SHOWCASE_MODE } from "./i18n.js";
 import { useT } from "./i18n.js";
 import WaveHero from "./WaveHero.jsx";
 import Icon from "./Icons.jsx";
@@ -68,10 +69,18 @@ function PhoneExample() {
   );
 }
 
+// on the laptop: open the app; online (showcase): jump to the demo video
+function Cta() {
+  const { t } = useT();
+  return SHOWCASE_MODE
+    ? <a className="btn primary" href="#demo" onClick={(e) => { e.preventDefault(); document.getElementById("demo")?.scrollIntoView(); }}>▶ {t.scDemo}</a>
+    : <a className="btn primary" href="#/floor">{t.ctaFloor} →</a>;
+}
+
 export default function Landing() {
   const { t } = useT();
   const [acc, setAcc] = useState(null);
-  useEffect(() => { fetch("api/results").then((r) => r.json()).then(setAcc).catch(() => setAcc({ measured: false })); }, []);
+  useEffect(() => { fetch(SHOWCASE_MODE ? "results.json" : "api/results").then((r) => r.json()).then(setAcc).catch(() => setAcc({ measured: false })); }, []);
   return (
     <>
       <section className="hero">
@@ -82,13 +91,21 @@ export default function Landing() {
             <h1>{t.heroTitle}</h1>
             <p className="lead">{t.heroText}</p>
             <div className="btns">
-              <a className="btn primary" href="#/floor">{t.ctaFloor} →</a>
-              <a className="btn" href="#how" onClick={(e) => { e.preventDefault(); document.getElementById("how").scrollIntoView(); }}>{t.ctaHow}</a>
+              <Cta />
+              {!SHOWCASE_MODE && <a className="btn" href="#how" onClick={(e) => { e.preventDefault(); document.getElementById("how").scrollIntoView(); }}>{t.ctaHow}</a>}
+              {SHOWCASE_MODE && <a className="btn" href={GITHUB} target="_blank" rel="noreferrer">{t.scGit} ↗</a>}
             </div>
             <div className="badges">{t.heroBadges.map((b) => <span className="badge" key={b}>{b}</span>)}</div>
           </div>
         </div>
       </section>
+
+      {SHOWCASE_MODE && (
+        <Section id="demo" kicker={t.scVideoKicker} title={t.scVideoTitle} text={t.scVideoText}>
+          <video className="demo-video" controls preload="metadata" poster="poster.jpg" src="demo.mp4" />
+          <p className="note">{t.scNote}</p>
+        </Section>
+      )}
 
       <Section kicker={t.problemKicker} title={t.problemTitle}>
         <Cards items={t.problems} icons={PROBLEM_ICONS} bad />
@@ -100,7 +117,7 @@ export default function Landing() {
             <span className="kicker">{t.solutionKicker}</span>
             <h2>{t.solutionTitle}</h2>
             <p className="lead">{t.solutionText}</p>
-            <a className="btn primary" href="#/floor">{t.ctaFloor} →</a>
+            <Cta />
           </div>
           <PhoneExample />
         </div>
@@ -139,7 +156,7 @@ export default function Landing() {
           <span className="kicker">{t.costKicker}</span>
           <h2>{t.costTitle}</h2>
           <p className="lead" style={{ marginInline: "auto" }}>{t.costText}</p>
-          <a className="btn primary" href="#/floor">{t.ctaFloor} →</a>
+          <Cta />
         </div>
       </section>
       <footer>{t.footer}</footer>

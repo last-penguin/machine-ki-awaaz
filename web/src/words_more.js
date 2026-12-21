@@ -1,4 +1,15 @@
 // Words for the Voice Log, Machine Usage, Shift Report, Record, Train, Settings and Future scope pages.
+export const SHOWCASE = {
+  en: { scDemo: "Watch the demo", scGit: "Code on GitHub", scVideoKicker: "4-minute demo",
+        scVideoTitle: "See the app working",
+        scVideoText: "A walk through every page: a fault found by sound, the Urdu repair assistant, real pump recordings (one caught, one missed), idle time and the owner's report. Screens marked SIMULATED use computer-made sound.",
+        scNote: "This web page is a showcase. The working app runs offline on a laptop: download it from GitHub and double-click start.command." },
+  ur: { scDemo: "ڈیمو دیکھیں", scGit: "گٹ ہب پر کوڈ", scVideoKicker: "۴ منٹ کا ڈیمو",
+        scVideoTitle: "ایپ کو چلتے دیکھیں",
+        scVideoText: "ہر صفحے کا جائزہ: آواز سے پکڑی گئی خرابی، اردو مرمت مددگار، اصل پمپ کی ریکارڈنگ (ایک پکڑی گئی، ایک رہ گئی)، رکنے کا وقت اور مالک کی رپورٹ۔ جن اسکرینوں پر SIMULATED لکھا ہے وہاں کمپیوٹر کی بنائی آواز ہے۔",
+        scNote: "یہ ویب صفحہ صرف تعارف ہے۔ اصل ایپ لیپ ٹاپ پر بغیر انٹرنیٹ چلتی ہے: گٹ ہب سے ڈاؤن لوڈ کریں اور start.command پر ڈبل کلک کریں۔" },
+};
+
 export const MORE = {
   en: {
     nav: { log: "Voice Log", usage: "Machine Usage", report: "Shift Report", train: "Train AI", record: "Record Sounds",

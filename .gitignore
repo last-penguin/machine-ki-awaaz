@@ -19,3 +19,7 @@ models/*
 !models/real_pump_p21.joblib
 !models/real_pump_p21_meta.json
 !models/real_pump_p21_metrics.json
+
+# online showcase build (tools/build_showcase.sh)
+showcase/
+.vercel/
