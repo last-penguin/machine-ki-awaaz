@@ -1,0 +1,34 @@
+{
+  "code": "P21",
+  "auc": 0.748,
+  "test_clips": 232,
+  "faults": 132,
+  "normal": 100,
+  "faults_marked_fault": 4,
+  "normal_marked_fault": 0,
+  "faults_flagged": 26,
+  "normal_flagged": 4,
+  "start": {
+    "health": 95,
+    "status": "Healthy",
+    "index": -0.04655880750864234,
+    "score": 0.9434379884496548
+  },
+  "clips": {
+    "1_real_normal": {
+      "file": "normal_id_00_00000089.wav",
+      "status": "Healthy",
+      "health": 95
+    },
+    "2_real_fault": {
+      "file": "anomaly_id_00_00000016.wav",
+      "status": "Fault",
+      "health": 28
+    },
+    "3_real_fault": {
+      "file": "anomaly_id_00_00000110.wav",
+      "status": "Healthy",
+      "health": 84
+    }
+  }
+}

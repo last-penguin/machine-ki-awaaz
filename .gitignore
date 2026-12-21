@@ -1,0 +1,21 @@
+.venv/
+.phone/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/
+.agents/
+voice_model/
+real_data/
+web/node_modules/
+*.test-backup
+
+# app data is made on first run, except the real pump (P21)
+data/*
+!data/demo_clips/
+data/demo_clips/*
+!data/demo_clips/P21/
+models/*
+!models/real_pump_p21.joblib
+!models/real_pump_p21_meta.json
+!models/real_pump_p21_metrics.json

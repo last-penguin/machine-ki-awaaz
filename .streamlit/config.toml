@@ -1,0 +1,16 @@
+[runner]
+magicEnabled = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#0b7a75"
+
+[server]
+showEmailPrompt = false
+maxUploadSize = 500
